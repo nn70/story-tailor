@@ -1,0 +1,34 @@
+/* Basic CSS Reset & Touch Tweaks */
+html, body {
+    touch-action: manipulation; /* Prevent accidental double-tap zoom */
+    overscroll-behavior: none; /* Prevent bounce on pull-to-refresh */
+}
+
+/* Scan Beam Animation */
+@keyframes scan {
+    0% { transform: translateY(-100%); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(100%); opacity: 0; }
+}
+
+.scan-beam {
+    animation: scan 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Custom Scrollbar for Text Area */
+#text-display-area::-webkit-scrollbar {
+    width: 6px;
+}
+#text-display-area::-webkit-scrollbar-track {
+    background: transparent;
+}
+#text-display-area::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+}
+
+/* Safe Area Handling for Mobile */
+.safe-area-inset {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+}
